@@ -1,114 +1,189 @@
+<div align="center">
+
+<img src="assets/branding/capiz-connect-logo-v2.png" width="120" alt="CAPIZ CONNECT logo"/>
+
 # CAPIZ CONNECT
 
 **Your Community. Your Destination. Your Capiz.**
 
-CAPIZ CONNECT is a mobile-first community information and discovery project for Roxas City and Capiz. Its main pillars are **LIGTAS CAPIZ** for safety and preparedness information and **EXPLORE CAPIZ** for local discovery, with **CAPIZ DIRECTORY** as a core public-service feature.
+A free, source-backed community guide for Roxas City and all of Capiz — public services, places to visit, transportation, jobs, and community information in one practical app.
 
-> **Status: public beta — signed APK distributed via [GitHub Releases](https://github.com/neyro2793/CAPIZ-CONNECT/releases), version `0.3.0-beta.2+4`.** The app covers Roxas City and all 16 municipalities, 473 PSGC-listed barangays, 138 bundled source-backed public contacts, 16 bundled transport route options, and 93 bundled source-backed places—including 5 Shopping and 11 Food & Dining records limited to Roxas City. It includes an optional approximate-location "Near me" flow that suggests the nearest area and opens live Google Maps searches for hotels, restaurants, establishments, and essential services; persistent guest settings/favorites/suggestions; intentional external actions; and optional invited-account email OTP. Four reviewed development migrations cover identity/roles/audit/geography plus moderated suggestions and published content; 85 pgTAP assertions passed. Guests can save/share suggestions locally, while only invited signed-in users can transmit them and only an authorized global super admin can review/publish/reject through the backend. It is not a production or emergency-response service. No live advisory feed, anonymous remote submission, hosted end-to-end admin sign-in result, payment feature, or production deployment is claimed.
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Version](https://img.shields.io/badge/version-0.3.0--beta.2-0B7285)](https://github.com/neyro2793/CAPIZ-CONNECT/releases/latest)
+[![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)](#install-the-beta)
+[![Status](https://img.shields.io/badge/status-public%20beta-F59F00)](#disclaimer)
+[![Price](https://img.shields.io/badge/price-free-2B8A3E)](#disclaimer)
 
-## Current workspace
+[**Download the beta**](https://github.com/neyro2793/CAPIZ-CONNECT/releases/latest) · [Changelog](CHANGELOG.md) · [Share kit](marketing/SHARE_KIT.md) · [Report an issue](https://github.com/neyro2793/CAPIZ-CONNECT/issues)
 
-- Flutter **3.50.1 stable** and Dart **3.14.0**; package `capiz_connect`, Dart SDK `^3.14.0`.
-- Android and web targets exist. Other platform targets have not been generated.
-- Direct dependencies include Flutter, `flutter_localizations`, `material_ui`, `shared_preferences`, `url_launcher`, `share_plus`, `supabase_flutter`, and `flutter_secure_storage`.
-- Chrome is available. Android SDK **36.1.0** is present; the previously recorded missing cmdline-tools/license diagnostic remains a setup concern until rechecked.
-- Hosted at `github.com/neyro2793/CAPIZ-CONNECT`. Custom CAPIZ CONNECT launcher/web icons are installed. Beta APKs are signed with a private release keystore; `android/key.properties` and the keystore are git-ignored and must never be committed.
-- No credentials or environment file are required for guest browsing. `env/supabase.example.json` documents optional public client configuration; the git-ignored `env/supabase.local.json` contains only the authorized development project's public HTTPS URL and publishable key. No service secrets are embedded in the client.
+</div>
 
-## Implemented local test features
+![CAPIZ CONNECT — your community, your destination, your Capiz](docs/brand/banner.png)
 
-- Ocean Blue seafood/coastal and Civic Green Material 3 palettes, each supporting light/dark/system appearance with persisted selection. Home, startup, and feature banners follow the selected palette.
-- Branded pre-Flutter web loading, Android launch artwork including Android 12+ splash configuration, and an asynchronous Flutter startup screen while preferences, local data, and optional account services initialize.
-- Persisted English/Filipino UI selection and Material localization delegates, plus SnackBar feedback for preference changes and external directions.
-- Responsive five-destination navigation: bottom `NavigationBar` below 840 logical pixels and `NavigationRail` at wider sizes, extended from 1180 pixels.
-- Named routes `/`, `/directory`, `/transport`, `/about`, `/jobs`, and `/barangay-connect`.
-- Home coverage metrics and area browser linking to a searchable **17-area directory**; every area page lists its PSGC barangays/codes, public contacts, and source-backed places. Every barangay row includes a **Get directions** action that opens a Google Maps search for the barangay, municipality, and province; the app does not guess coordinates.
-- **138 source-checked public-office/service records** with exact official source URLs and check dates: 48 Hospitals & Medical, 18 Police, 19 Emergency & Disaster, 16 Fire, 16 Government, 11 Utilities, 8 Transportation, and 2 Other Public Services. Every LGU has at least one source-backed medical facility.
-- **93 source-backed places** across all 17 LGUs, including **5 Shopping, 11 Food & Dining, and 8 Stays & Resorts** records, with Explore text/area/category filters, official-source actions, a seafood/coastal identity banner, Transport Guide/public-contact trip shortcuts, and per-place Google Maps route handoffs. Directions use listed place names and areas without invented coordinates; users must confirm the destination pin and route.
-- **Near me** requests foreground, approximate location only after a tap, compares it on-device with bundled LGU town-center coordinates to suggest the nearest area, and never saves or transmits the coordinate. It always offers a manual area picker and opens live Google Maps searches for hotels, restaurants, tourist spots, hospitals, pharmacies, and banks.
-- **Free live community listings (OpenStreetMap)** on every area page, additive to the bundled source-checked places: tapping **Hotels & stays** or **Where to eat** queries the free Photon geocoder (`photon.komoot.io`) for tourism/leisure stays and restaurant/cafe amenities within 15 km of that town center, deduplicated by OSM type/id, with distance, mapped address, an OSM link, and directions from the mapped coordinates. It requires only the Android `INTERNET` permission and no API key or billing. Only the bundled town-center coordinate is sent — never the user's location. Results are community-mapped and may be incomplete, outdated, or misplaced; the app shows an OpenStreetMap attribution/copyright link and claims no booking, availability, or price. An undeployed Google Places Edge Function scaffold and setup guide remain in `supabase/functions/places-search/` and `GOOGLE_PLACES_SETUP.md`; they are unused.
-- Authoritative **PSA PSGC 3Q 2026** local geography: 16 municipalities, one city, and 473 unique barangays. `tool/import_psgc.py` validates source counts and parentage when regenerating data.
-- Directory search across names, agencies, area, address, notes, phones, and emails; category, area, and favorites filters; live per-category counts under the active non-category filters; result counts and clear-filter controls. Province-wide emergency contacts remain available within area results.
-- **Transport Guide with 16 source-backed route options**, searchable by text and area, with boarding points, route/mode/operator, explicit known or unknown fare/schedule states, service notes, official sources, and check dates. It is informational only—not live arrivals, ticketing, or booking.
-- Contact details with public address/notes, favorites, sharing, and explicit phone/email/website/social/source/map actions. Phone actions open the dialer only after a tap; no automatic calling or `CALL_PHONE` permission is used.
-- A unified **Suggest an addition/update** flow for Directory, Transport, Explore, and general information. Every user can validate, save, delete, and share a local suggestion; invited signed-in users can transmit it for review. Legacy local Directory corrections migrate once into the new outbox.
-- A development admin inbox with reviewed full-record JSON publication and rejection notes. Only a backend-authorized global super admin can publish/reject. Approved records merge into Directory, Transport, or Explore by stable ID after a feed refresh; malformed rows are skipped and feed failure retains bundled content. No hosted admin sign-in or real remote UI publication has yet been observed.
-- Optional invited/existing-account email OTP through Supabase when public configuration is supplied. Guest mode survives missing/failing account services; sign-in/sign-out does not clear device-local favorites, drafts, theme, palette, language, or usage counters.
-- A substantive About screen describing the universal public-information/tourism mission, seafood identity with an official Roxas City source, feature scope, safety limits, and **Developed by Neyro** credit.
-- Device-local app-open and Explore-direction-request counters in Profile/About. They measure activity only on the current browser/device, are not transmitted, and are explicitly not total installs, active users, or province-wide analytics. A future multi-device count requires a separately approved secure, privacy-reviewed aggregate service and owner dashboard.
-- Four Phase 2 migrations applied to the authorized development project for PSGC parentage, scoped roles, RLS/grants, guarded role changes, audit metadata, the official geography seed, and suggestion/publication workflows. Hosted checks returned 1 province, 17 LGUs, 473 barangays, and zero orphan municipalities/barangays; pgTAP verification passed **23/23** RLS, **42/42** scope/audit, and **20/20** suggestion/publication assertions.
-- **11 official resource links** across Ligtas, Explore, Community, Jobs, and Barangay. These link to official sources rather than fabricating live advisories, events, vacancies, or community posts.
-- Reusable loading, empty, offline, and error presentation. These widgets do not claim network connectivity or remote synchronization.
+---
 
-See `CAPIZ_DIRECTORY_DATA_GUIDE.md` for the source register, field omissions, shared-number caveats, and the difference between **Source checked** and an authorized production **Verified** status.
+## What is CAPIZ CONNECT?
 
-## Prerequisites
+CAPIZ CONNECT is a mobile-first community information and discovery app for **Roxas City and the 16 municipalities of Capiz**. It combines three pillars:
 
-1. Use the Flutter/Dart versions above, or review compatibility before upgrading.
-2. On Windows, configure Android Studio/SDK Platform Tools and a device or emulator for Android. Install cmdline-tools through Android Studio SDK Manager and review Android licenses to clear the recorded doctor warning.
-3. Install Chrome for the web target.
-4. Use Git Bash for the commands below. Flutter and relevant platform tools must be on `PATH`.
+- **CAPIZ DIRECTORY** — public offices and essential services with official sources
+- **EXPLORE CAPIZ** — places to visit, eat, and stay, plus free live community listings
+- **LIGTAS CAPIZ** — safety, emergency, and preparedness information
 
-`android/gradle.properties` disables Kotlin incremental compilation because this Windows setup keeps Pub Cache on `C:` while the project is on `D:`, which triggered a Kotlin cross-drive cache failure. Normal compilation and all application checks remain enabled.
+Everything is designed around one rule: **no invented data**. Contacts, places, routes, and resources are bundled from official or reviewable sources, each row showing where it came from and when it was last checked. Unknown details are left out rather than guessed.
 
-## Local setup and run
+> **Beta:** this is an early public beta distributed as a signed Android APK via [GitHub Releases](https://github.com/neyro2793/CAPIZ-CONNECT/releases). It is not a production system, not an emergency-response service, and not an official government app.
 
-```bash
-(cd "D:/capizconnectapp" && flutter doctor -v)
-(cd "D:/capizconnectapp" && flutter pub get)
-(cd "D:/capizconnectapp" && flutter devices)
-(cd "D:/capizconnectapp" && flutter run -d chrome)
+---
+
+## Screenshots
+
+<p align="center"><em>Real screens captured from the 0.3.0-beta.2 release build.</em></p>
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/home.png" width="240"><br><sub>**Home** — coverage, search & content status</sub> | <img src="docs/screenshots/quick-access.png" width="240"><br><sub>**Quick access** — every service one tap away</sub> | <img src="docs/screenshots/directory.png" width="240"><br><sub>**CAPIZ Directory** — 138 source-checked contacts</sub> |
+| <img src="docs/screenshots/contact-detail.png" width="240"><br><sub>**Contact details** — source, phones, email, directions</sub> | <img src="docs/screenshots/directory-filtered.png" width="240"><br><sub>**Filters** — category, area & favorites</sub> | <img src="docs/screenshots/transport.png" width="240"><br><sub>**Transportation** — mode filters & facilities</sub> |
+| <img src="docs/screenshots/transport-card.png" width="240"><br><sub>**Route details** — boarding, fare & schedule notes</sub> | <img src="docs/screenshots/explore.png" width="240"><br><sub>**Explore** — 93 source-backed places</sub> | <img src="docs/screenshots/community.png" width="240"><br><sub>**Community hub** — barangays, offices & participation</sub> |
+| <img src="docs/screenshots/jobs.png" width="240"><br><sub>**Jobs & Opportunities** — official career sources only</sub> | <img src="docs/screenshots/saved-recent.png" width="240"><br><sub>**Saved & recent** — favorites stay on your device</sub> | <img src="docs/screenshots/about-beta.png" width="240"><br><sub>**About** — mission, version & BETA badge</sub> |
+
+---
+
+## Features
+
+### CAPIZ Directory
+- **138 source-checked public contacts** across all 17 LGUs — hospitals & medical (48), police (18), emergency & disaster (19), fire (16), government (16), utilities (11), transportation (8), and other public services (2). Every LGU has at least one source-backed medical facility.
+- Search across names, agencies, areas, addresses, phones, and emails; filter by category, area, and favorites, with live counts.
+- Detail pages show public address, service notes, phone numbers, emails, website/social links, the official source, and the last-checked date.
+- Phone, email, website, and map actions open only after an intentional tap. The app never calls automatically and does not request `CALL_PHONE`.
+
+### Saved & recent
+- Heart any contact to keep it in **Saved contacts**; viewed contacts appear under **Recently viewed** (up to 12, most recent first).
+- Everything stays on the device — no account needed, nothing uploaded.
+- Reachable from the Directory app bar and from Profile → *Saved on this device*.
+
+### Explore Capiz
+- **93 source-backed places** across all 17 LGUs, including 5 Shopping, 11 Food & Dining, and 8 Stays & Resorts records limited to Roxas City.
+- Text, area, and category filters; official-source actions; a seafood/coastal identity banner; and Google Maps route handoffs based on listed place names — the app never guesses coordinates.
+- **Near me** asks for approximate location only after a tap, matches it on-device against LGU town-center coordinates, and never saves or transmits the coordinate.
+- **Free live community listings (OpenStreetMap):** on each area page, *Hotels & stays* and *Where to eat* query the free Photon geocoder (`photon.komoot.io`) within 15 km of the town center — no API key, no billing, attribution shown, and results are clearly community-mapped and possibly incomplete. Only the bundled town-center coordinate is sent.
+
+### Transportation guide
+- **16 source-backed route options** searchable by text and area, with boarding points, route/mode/operator, and explicit *known* or *unknown* fare and schedule states.
+- Mode filters — **Bus, Van/UV Express, Jeepney, Ferry/boat, Flight** — with live counts and a clear-filters action.
+- **Terminals & transport offices** strip built from the verified directory (port, airport, terminals, Coast Guard station).
+- Informational only: not live arrivals, ticketing, or booking. Conflicting or missing evidence is labeled rather than presented as current.
+
+### Community hub
+- **Barangay Connect** for all **473 PSGC-listed barangays** (PSA PSGC 3Q 2026), each with a *Get directions* action.
+- Source-checked government offices and utilities, plus official Roxas City and Capiz provincial links with last-checked dates.
+- Participation: *Suggest an addition/update* and *My suggestions* — drafts stay on the device until submitted.
+
+### Jobs & Opportunities
+- Built only on reachable official career sources: Roxas City HR Corner, Metro Roxas Water District careers, the CSC official job portal, and the CSC advisory against unofficial vacancy websites.
+- **Apply safely** checklist: official portal only, no application fees, verify deadlines, never send IDs or money to chat offers.
+- Each entry states that the issuing office controls vacancy status, deadlines, and requirements. No fabricated or scraped vacancies.
+
+### Profile & settings
+- **Ocean Blue** (seafood & coast) and **Civic Green** Material 3 palettes, each with light/dark/system appearance — persisted.
+- **English and Filipino** UI, persisted.
+- Offline-ready published content: the last successfully fetched updates are saved on the device and shown with an *Offline — showing saved content* banner when the network fails.
+- Optional invited-account email OTP (6-digit) for suggestion submission; guest browsing needs no account.
+
+---
+
+## Source-backed by design
+
+| Data | Count | Notes |
+|:--|--:|:--|
+| Barangays | 473 | PSA PSGC 3Q 2026, all 17 LGUs |
+| Public contacts | 138 | 8 categories, every LGU covered medically |
+| Places | 93 | Nature, heritage, food, stays, shopping |
+| Transport routes | 16 | Bus, van, jeepney, ferry, flight |
+| Official resource links | 11 | Ligtas, Explore, Community, Jobs, Barangay |
+
+How the data stays honest:
+
+- **Every record shows its source and last-checked date.** *Source checked* means exactly that — not government endorsement, not an admin certification, and not a freshness guarantee.
+- **Unknown fields are omitted.** No invented phone numbers, emails, coordinates, fares, schedules, vacancies, or announcements.
+- **Only appropriate public office channels are bundled.** Personal contact details are not collected for publication.
+- **Suggestions are moderated.** User submissions never overwrite records directly; only a backend-authorized super admin can publish or reject reviewed records.
+- **Live services are labeled as such.** OpenStreetMap listings are community-mapped; transport data is informational; nothing claims real-time tracking.
+
+See [CAPIZ_DIRECTORY_DATA_GUIDE.md](CAPIZ_DIRECTORY_DATA_GUIDE.md) for the source register, field omissions, and shared-number caveats.
+
+---
+
+## Install the beta
+
+**Requirements:** Android 7.0+ (API 24). Free. No account needed for browsing.
+
+1. Open the [latest release](https://github.com/neyro2793/CAPIZ-CONNECT/releases/latest).
+2. Download `CAPIZ-CONNECT-v0.3.0-beta.2.apk`.
+3. When Android asks, allow installing from this source (normal for apps outside the Play Store).
+4. Open **CAPIZ CONNECT** and start browsing.
+
+The APK is signed with the project's private release key. Verify the download if you like:
+
+```
+SHA-256: 1819cdbc94d8602e07944e66e851d66d23895dcf14b3ecd049a0a5e2da6019d0
 ```
 
-For Android, replace `DEVICE_ID` with an ID printed by `flutter devices`:
+> Installing a new beta build over an older one requires the same signing key — future releases will be signed with this key so in-place updates work.
+
+---
+
+## Build from source
+
+Prerequisites: Flutter **3.50.1** / Dart **3.14**, Android SDK, and Chrome for the web target.
 
 ```bash
-(cd "D:/capizconnectapp" && flutter run -d DEVICE_ID)
+flutter pub get
+flutter run
 ```
 
-The bundled Directory and official resources need no backend. Device/browser storage is used for settings, favorite IDs, local suggestion drafts, and local usage counters; clearing site data or uninstalling can remove them.
-
-### Optional Phase 2 account configuration
-
-Copy `env/supabase.example.json` to `env/supabase.local.json` only after selecting an authorized **development** Supabase project. Fill its project HTTPS URL and publishable key, then run:
+Guest browsing needs no backend configuration. To compile the optional account/published-content services, copy the public example file and add your project's URL and publishable key:
 
 ```bash
-(cd "D:/capizconnectapp" && flutter run -d chrome --dart-define-from-file=env/supabase.local.json)
+cp env/supabase.example.json env/supabase.local.json
+flutter run --dart-define-from-file=env/supabase.local.json
 ```
 
-For an Android build with account support compiled in:
+Release APK:
 
 ```bash
-(cd "D:/capizconnectapp" && flutter build apk --release --dart-define-from-file=env/supabase.local.json)
+flutter build apk --release --dart-define-from-file=env/supabase.local.json
 ```
 
-These two values are compiled into the client and are not secrets. Never place a service-role/secret key, database password, SMTP password, or signing credential in this file or any `--dart-define`. `SUPABASE_ANON_KEY` is accepted only for legacy compatibility. Remote HTTP is rejected; HTTP is allowed only for localhost/127.0.0.1 development.
+Release signing reads `android/key.properties` (git-ignored, with the keystore path and password). A fresh clone without those files falls back to debug signing so it still builds.
 
-The project must configure email OTP templates and create/invite the intended account separately; the client uses `shouldCreateUser: false` and does not offer public registration. Native session persistence uses `flutter_secure_storage`; supported web builds use Supabase's `SharedPreferencesLocalStorage`, which is not browser-XSS protection. The client OTP request path was verified against the hosted project on an emulator, including the friendly uninvited-email response; a successful code delivery still requires the founder's exact email to exist in the project and email delivery to be configured. Step-by-step invite, SMTP, role-grant, build, and troubleshooting instructions are in [ADMIN_SIGNIN_GUIDE.md](ADMIN_SIGNIN_GUIDE.md).
-
-## Validation and local artifacts
+Web:
 
 ```bash
-(cd "D:/capizconnectapp" && dart format lib test)
-(cd "D:/capizconnectapp" && flutter analyze)
-(cd "D:/capizconnectapp" && flutter test)
-(cd "D:/capizconnectapp" && flutter build web --release)
-(cd "D:/capizconnectapp" && flutter build apk --debug)
+flutter build web --release
+python -m http.server 8080 --directory build/web
 ```
 
-The completed local-test analysis reported no issues, and all **84 tests** passed. Coverage includes OpenStreetMap/Photon response parsing (stay/food tag filtering, duplicate, far, unnamed, and building exclusion, address and distance), the live area places UI (hotel/food chips, results, OSM link, directions handoff, unavailable error with retry, preserved source-checked list), data integrity, all eight populated Directory categories, medical coverage across all 17 LGUs, valid production area references, transport data/search/filter behavior, localization, theme/palette/language and local usage persistence, URI construction without placing calls/sending email, favorite/suggestion storage and legacy migration, malformed local data, Directory search/filter/details, suggestion validation and guest/invited/admin workflows, published-content validation/merge/fallback, PSGC geography, Explore filtering including Roxas-only Shopping/Dining, nearest-area coordinate math, Nearby found/manual/permission states, trip planning and a mocked successful directions handoff, branded startup, About/Neyro/local-usage disclosure, auth configuration/controller/UI, local-data retention across account changes, small-screen and wide navigation, Jobs/Barangay resources, and preference feedback.
+> The two Supabase values compiled into the client are public configuration, not secrets: an HTTPS project URL and a publishable key. Never place a service-role/secret key, database password, SMTP password, or signing credential in `--dart-define` files. See [SECURITY_POLICY.md](SECURITY_POLICY.md).
 
-The release web build succeeded with its Wasm dry run, and the debug Android build succeeded. Web assets are at `build/web/`; the debug APK is at `build/app/outputs/flutter-apk/app-debug.apk` (about 194 MB as reported by `ls -lh`). A debug APK is for local testing only; it is not release-signed production output. Final build and browser observations are recorded in `CHANGELOG.md` and `DEPLOYMENT_GUIDE.md`.
+---
 
-To serve a built web release locally:
+## Tech stack
 
-```bash
-python -m http.server 8080 --bind 127.0.0.1 --directory "D:/capizconnectapp/build/web"
-```
+| Layer | Choice |
+|:--|:--|
+| UI | Flutter 3.50.1, Material 3 (`material_ui`), custom Ocean Blue & Civic Green themes |
+| State | `ChangeNotifier` stores with constructor injection; no heavy state framework |
+| Local storage | `shared_preferences` for settings, favorites, recents, drafts, cached content |
+| Secure storage | `flutter_secure_storage` for native auth sessions |
+| Backend (optional) | Supabase — auth (email OTP), moderated suggestions, published content feed |
+| Live places | Free Photon geocoder / OpenStreetMap data, no API key or billing |
+| Platform | Android (release APK), web |
 
-Localhost HTTP is a test preview, not public HTTPS deployment.
+---
 
-## Current source structure
+## Project structure
 
 ```text
 lib/
@@ -117,97 +192,85 @@ lib/
     config/supabase_config.dart
     localization/app_localizations.dart
     navigation/app_routes.dart
-    services/app_preferences.dart
-    services/app_usage_store.dart
-    services/external_actions.dart
-    splash_screen.dart
-    theme/app_theme.dart
-    widgets/app_status_view.dart
+    services/            # preferences, usage counters, external actions
+    theme/               # Ocean Blue & Civic Green palettes
+    widgets/             # loading, empty, offline, error states
   features/
-    auth/
-      auth_controller.dart
-      data/
-      email_auth_screen.dart
-    directory/
-      data/directory_store.dart
-      data/official_directory_data.dart
-      models/directory_contact.dart
-      directory_screen.dart
-      directory_detail_screen.dart
-      correction_drafts_screen.dart
-    explore/
-      data/explore_places_data.dart
-      models/explore_place.dart
-      explore_place_card.dart
-      explore_screen.dart
-    geography/
-      data/capiz_areas_data.dart
-      models/capiz_area.dart
-      area_directory_screen.dart
-      area_detail_screen.dart
-    home/home_screen.dart
-    modules/
-      data/module_resources_data.dart
-      models/module_resource.dart
-      module_placeholder_screen.dart
-    navigation/app_shell.dart
-    profile/about_screen.dart
-    profile/profile_screen.dart
-    suggestions/
-      data/published_content_codec.dart
-      data/published_content_store.dart
-      data/suggestion_repository.dart
-      data/suggestion_store.dart
-      models/content_suggestion.dart
-      admin_suggestions_screen.dart
-      suggestion_form_screen.dart
-      suggestions_screen.dart
-    transport/
-      data/transport_data.dart
-      models/transport_option.dart
-      transport_screen.dart
-supabase/
-  migrations/
-  tests/
-tool/import_psgc.py
-test/
-  widget_test.dart
-  test_app.dart
-  core/
-  features/
+    auth/                # optional invited-account email OTP
+    directory/           # contacts, search, favorites, saved & recent
+    explore/             # places, Near me, OpenStreetMap live listings
+    geography/           # 17 areas, 473 barangays, area pages
+    home/                # coverage stats, search & quick access
+    jobs/                # official career sources hub
+    modules/             # official resource data & community hub
+    navigation/          # responsive app shell
+    profile/             # settings, About, Legal & privacy
+    suggestions/         # moderated suggestions & published content
+    transport/           # routes, mode filters, facilities
+supabase/                # migrations & pgTAP tests (development project)
+tool/                    # PSGC import & data tools
+test/                    # 94 tests: unit, widget, integration-style flows
 ```
 
-The root owns persistent preferences, `AppUsageStore`, `AuthController`, `SuggestionStore`, and `PublishedContentStore`; `DirectoryStore` owns bundled/fetched records and favorites, and `AppShell` owns the selected main tab. State uses `ChangeNotifier`, `StatefulWidget`, and constructor callbacks. Bundled public records/geography/transport options are immutable in-code data; settings, favorites, local suggestions, and device-local usage counters use `SharedPreferences`. The auth and suggestion gateways isolate Supabase from UI/controller tests. Development SQL has been applied and tested; approved feed rows can overlay bundled content after refresh, but there is no remote offline cache, production review operation, or hosted end-to-end admin UI result.
+---
 
-`module_placeholder_screen.dart` retains its historical filename, but its current UI provides curated official resources and relevant Directory contacts with honest limitations.
+## Testing and quality
 
-## Product and safety boundaries
+```bash
+flutter analyze
+flutter test
+```
 
-- Public facts require source-backed review; unknown fields are omitted rather than guessed.
-- Only appropriate public organization/office channels are bundled. Private or personal contact details are not collected for publication.
-- **Source checked** is not government endorsement, admin certification, a freshness guarantee, or a promise of emergency response.
-- Suggestions never overwrite current records directly. Local drafts remain untransmitted unless an invited signed-in user intentionally submits them; only a backend-authorized global super admin can reject or publish a reviewed full record in development.
-- Essential information remains usable without an account. Signing in does not synchronize local favorites/drafts or usage counters. Local counters cannot identify unique users or measure total installs/active users. Donations, sponsorships, payments, and remote analytics remain legally, technically, and operationally gated future work.
-- Three pgTAP files passed **23/23**, **42/42**, and **20/20** assertions against the development database using rollback-only verification. A subsequent read-only query returned zero suggestions, published rows, and review events. This confirms tested development behavior, not production security. Hosted OTP sign-in, real invited-user/admin UI workflows, privileged grant/revoke operations, backups, monitoring, and observed restore remain unverified.
-- Transport information is not a live departure/arrival or booking service. Unknown fares/schedules remain explicit; historical or conflicting evidence is labeled rather than presented as current certainty.
-- Production backend/auth/authorization/admin verification/live content/payments require the relevant founder decisions, provider accounts, security controls, operating ownership, and legal review. Local test progress does not silently authorize or complete those production phases.
+- `flutter analyze` — no issues.
+- `flutter test` — **94 tests passing**, covering data integrity, search/filter/detail flows, saved & recent persistence, transport mode filters, published-content caching and fallback, suggestion workflows, localization, theming, OSM parsing, and small/wide navigation.
+- Backend (development project): four reviewed migrations with **85 pgTAP assertions** passing (23/23 RLS, 42/42 scope & audit, 20/20 suggestion/publication).
+- Release verification: signed APK installed on a clean Android 16 emulator, launched, fetched published content, and displayed version **0.3.0-beta.2** with the BETA badge.
+
+---
+
+## Roadmap
+
+- Account sync for favorites and saved items (explicit opt-in, privacy-reviewed)
+- Skills & training hub for Jobs (TESDA, scholarships — official sources only)
+- Filipino/Taglish localization pass for the newest hubs
+- Admin inbox tooling for suggestions and corrections
+- Broader accessibility pass and offline cache for live listings
+
+Tracked in the [changelog](CHANGELOG.md). Old releases are never modified.
+
+---
+
+## Contributing
+
+- **Found something wrong?** Use the in-app *Suggest an addition/update* flow, or open an [issue](https://github.com/neyro2793/CAPIZ-CONNECT/issues).
+- Helpful reports include the record name, the correct official source URL, and what changed.
+- Please do not submit personal contact details, private numbers, or scraped data. Only appropriate public office information belongs in the guide.
+- Suggestions are reviewed before publication; nothing goes live automatically.
+
+---
 
 ## Documentation
 
-- [Phase 0/1 historical report](PHASE_1_REPORT.md)
-- [Architecture and backend recommendation](PROJECT_ARCHITECTURE.md)
-- [Proposed database schema](DATABASE_SCHEMA.md)
-- [Future API contracts](API_DOCUMENTATION.md)
-- [Security policy](SECURITY_POLICY.md)
-- [Privacy Policy draft](PRIVACY_POLICY_DRAFT.md)
-- [Terms of Service draft](TERMS_OF_SERVICE_DRAFT.md)
-- [Deployment guide](DEPLOYMENT_GUIDE.md)
-- [Backup and recovery](BACKUP_AND_RECOVERY.md)
-- [Cost and scalability plan](COST_AND_SCALABILITY_PLAN.md)
-- [Funding and sponsorship plan](FUNDING_AND_SPONSORSHIP_PLAN.md)
-- [Development roadmap](DEVELOPMENT_ROADMAP.md)
 - [Changelog](CHANGELOG.md)
-- [Data verification guide](DATA_VERIFICATION_GUIDE.md)
-- [CAPIZ DIRECTORY data guide and source register](CAPIZ_DIRECTORY_DATA_GUIDE.md)
+- [CAPIZ DIRECTORY data guide & source register](CAPIZ_DIRECTORY_DATA_GUIDE.md)
+- [Architecture](PROJECT_ARCHITECTURE.md) · [Database schema](DATABASE_SCHEMA.md) · [API contracts](API_DOCUMENTATION.md)
+- [Security policy](SECURITY_POLICY.md) · [Privacy policy draft](PRIVACY_POLICY_DRAFT.md) · [Terms draft](TERMS_OF_SERVICE_DRAFT.md)
+- [Deployment guide](DEPLOYMENT_GUIDE.md) · [Backup & recovery](BACKUP_AND_RECOVERY.md)
+- [Admin sign-in guide](ADMIN_SIGNIN_GUIDE.md) · [Data verification guide](DATA_VERIFICATION_GUIDE.md)
+- [Share kit for Facebook & social media](marketing/SHARE_KIT.md)
 
-The legal drafts require qualified review before use. Provider pricing, quotas, regions, and backup capabilities must be checked against current official offerings and approved before production provisioning.
+---
+
+## Disclaimer
+
+CAPIZ CONNECT is an independent community project developed by **Neyro**. It is **not affiliated with, endorsed by, or operated by any government office**. Official information belongs to the issuing offices; always verify critical details directly with them.
+
+This is **not an emergency-response service**. In an emergency, contact official hotlines or emergency responders directly.
+
+Transport information is informational only — not live arrivals, ticketing, or booking. OpenStreetMap listings are community-mapped and may be incomplete, outdated, or misplaced. The app makes no booking, availability, or price claims.
+
+## License
+
+No open-source license has been granted yet; all rights reserved. The public beta APK is free to download and use, and the source is published for transparency. A license will be considered if the project formally opens up.
+
+<div align="center"><sub>Built for the Capiznon community — Roxas City and all 16 municipalities of Capiz.</sub></div>

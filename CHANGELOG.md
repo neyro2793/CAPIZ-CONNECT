@@ -11,6 +11,8 @@ Notable project changes are recorded here. There is no production release; packa
 - First public beta release published on **GitHub Releases** (`neyro2793/CAPIZ-CONNECT`) as a signed universal APK (`CAPIZ-CONNECT-v0.3.0-beta.2.apk`), downloadable without a GitHub account.
 - **Release signing:** a private upload keystore now signs release builds via `android/key.properties`; both files are git-ignored. A fresh clone without the keystore falls back to debug signing so it still builds.
 - This release packages the recent milestone batch: Community and Jobs hubs, transportation mode filters + facilities strip, and the local Saved & recent directory feature.
+- README rewritten as a full project page: real screenshots from the release build (`docs/screenshots/`), brand banner and social images (`docs/brand/`), badges, feature breakdown, data-honesty section, install steps, build/test instructions, roadmap, and disclaimers.
+- Facebook/social share kit at `marketing/SHARE_KIT.md`: ready captions in Taglish, English, and Filipino, short-form captions, hashtags, posting checklist, reply templates, and honesty rules; square Facebook post image plus a 1280×640 social preview.
 
 #### Changed
 
